@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahesh Babu Velpuri | Front-End Developer</title>
+<meta name="description" content="Portfolio of Mahesh Babu Velpuri, B.Tech CSE student in Tirupati, seeking front-end and Python internships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#17243A;--muted:#667085;--line:#E7E3DA;--deep:#17243A;--lav:#EEF1F5;--mint:#E8F0EA;--mint-ink:#355B48;--gold:#B08D57;--gold-ink:#8A6A35;--shadow:0 6px 24px rgba(23,36,58,.07);--nav:rgba(247,245,240,.94)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 1.15rem "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:6px}
+.links a{color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px}
+.links a:hover,.links a.on{background:var(--lav);color:var(--deep)}
+.burger{display:none;background:var(--lav);color:var(--deep);border:0;border-radius:12px;padding:9px 14px;font:600 15px "DM Sans",sans-serif;cursor:pointer}
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--mint-ink);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--mint-ink);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.02em}
+.role{font:500 1.25rem "Space Grotesk",sans-serif;color:var(--deep);margin:14px 0 18px}
+.lead{color:var(--muted);max-width:52ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--deep);color:var(--deep);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--lav)}
+.btn.p{background:var(--deep);color:var(--bg)}
+.btn.p:hover{background:var(--deep);opacity:.9}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:grid;gap:18px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font:700 1.7rem "Space Grotesk",sans-serif;color:var(--deep)}
+.facts span{color:var(--muted);font-size:14px}
+/* sections */
+section{padding:56px 0}
+.head{margin-bottom:30px}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700}
+.head p{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.about{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+.about p{margin:0 0 12px;max-width:70ch}
+.about p:last-child{margin:0}
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.card h3{font-size:1.15rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--lav);color:var(--deep);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:500}
+.proj{display:flex;flex-direction:column;transition:transform .2s}
+.proj:hover{transform:translateY(-4px)}
+.proj .date{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.proj .chips{margin:0 0 14px}
+.proj .chips li{background:var(--mint);color:var(--mint-ink)}
+.proj ul{margin:0 0 20px;padding-left:20px;color:var(--muted)}
+.proj li{margin:4px 0}
+.proj .btns{margin-top:auto}
+.proj .btn{padding:9px 16px;font-size:14px;border-radius:10px}
+/* timeline */
+.tl{position:relative;margin:0;padding:0 0 0 28px;list-style:none;border-left:3px solid var(--lav)}
+.tl li{position:relative;padding:0 0 26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-37px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--deep);border:3px solid var(--bg)}
+.tl .when{font-size:13px;font-weight:600;color:var(--deep)}
+.tl h3{font-size:1.1rem;margin:2px 0 2px}
+.tl p{margin:0;color:var(--muted)}
+/* contact */
+.contact{background:var(--deep);color:var(--bg);border-radius:28px;padding:48px 32px;text-align:center}
+.contact h2{color:var(--bg)}
+.contact p{max-width:48ch;margin:10px auto 26px;opacity:.9}
+.contact .btns{justify-content:center}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.p{background:var(--bg);color:var(--deep)}
+.contact .btn:hover{background:rgba(255,255,255,.15)}
+.contact .btn.p:hover{background:var(--bg)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:32px 0 40px}
+@media (max-width:760px){
+ .hero{grid-template-columns:1fr;padding-top:44px}
+ .burger{display:block}
+ .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px 18px}
+ .links.open{display:flex}
+ .links a{padding:12px 14px}
+ .about,.contact{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* Classic Premium: Midnight Navy, Warm Ivory, Muted Gold */
+.role{color:var(--gold-ink)}
+.btn{border-color:var(--gold);color:var(--ink)}
+.btn.p{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.p:hover{background:#263B59;opacity:1}
+.links a:hover,.links a.on{background:#EEE8DC;color:var(--deep)}
+.chips li{background:#EEF1F5;color:var(--deep)}
+.proj .chips li{background:#F0F3EF;color:#355B48}
+.tl{border-left-color:#D8C7A9}
+.tl li::before{background:var(--gold)}
+.tl .when{color:var(--gold-ink)}
+.facts b{color:var(--deep)}
+.tag{font:500 1.05rem "Space Grotesk",sans-serif;color:var(--muted);margin:-6px 0 18px}
+.contact .btn{border-color:var(--gold)}
+.contact .btn.p{background:var(--bg);color:var(--deep);border-color:var(--bg)}
+.card{box-shadow:0 5px 20px rgba(23,36,58,.05);transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#top">Mahesh Babu</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="links" id="menu" aria-label="Sections">
+   <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top" class="wrap">
+ <div class="hero">
+  <div>
+   <span class="badge"><i></i>Open to internships</span>
+   <h1>Mahesh Babu Velpuri</h1>
+   <p class="role">Front-End Developer</p>
+   <p class="tag">Building useful digital experiences.</p>
+   <p class="lead">Computer Science student passionate about React, web development and Python-based AI applications. I’m looking for an internship where I can learn from a team and ship real features.</p>
+   <div class="btns">
+    <a class="btn p" href="#projects">View projects ↗</a>
+    <a class="btn" href="https://github.com/velpurimahesh" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+    <a class="btn" href="mailto:maheshbabu26112007@gmail.com">Contact me</a>
+   </div>
+  </div>
+  <div class="facts" aria-label="Quick facts">
+   <div><b>8.94</b><span>CGPA / 10</span></div>
+   <div><b>04</b><span>Projects, each with a live demo and code</span></div>
+   <div><b>2028</b><span>Graduation</span></div>
+  </div>
+ </div>
+
+ <section id="about">
+  <div class="head"><h2>About me</h2></div>
+  <div class="about">
+   <p>I’m a Computer Science student at Annamacharya Institute of Technology and Sciences, Tirupati (2024 to 2028).</p>
+   <p>I enjoy turning ideas into working web apps: a shopping site, a task manager, a waste-management platform and a healthcare chatbot. I want to keep growing as a front-end developer and apply Python and machine learning in real products.</p>
+  </div>
+ </section>
+
+ <section id="skills">
+  <div class="head"><h2>Skills</h2><p>Tools I use in my projects and coursework.</p></div>
+  <div class="grid g4">
+   <div class="card"><h3>Front-end</h3><ul class="chips"><li>React.js</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Vite</li><li>Responsive design</li></ul></div>
+   <div class="card"><h3>Languages</h3><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>SQL</li></ul></div>
+   <div class="card"><h3>AI and ML</h3><ul class="chips"><li>Machine learning basics</li><li>RAG</li><li>ChromaDB</li><li>Sentence Transformers</li><li>Prompt engineering</li></ul></div>
+   <div class="card"><h3>Tools</h3><ul class="chips"><li>Git and GitHub</li><li>VS Code</li><li>Vercel</li></ul></div>
+  </div>
+ </section>
+
+ <section id="projects">
+  <div class="head"><h2>Projects</h2><p>Personal and academic projects. Each has a live demo and its source code.</p></div>
+  <div class="grid g2">
+   <article class="card proj">
+    <span class="date">Dec 2026</span>
+    <h3>ShopNest, e-commerce website</h3>
+    <ul class="chips"><li>React.js</li><li>JavaScript</li><li>CSS</li><li>Vite</li></ul>
+    <ul><li>Product browsing with search, category filtering and sorting.</li><li>Shopping cart with quantity updates, saved in Local Storage.</li><li>Responsive layout, deployed on Vercel.</li></ul>
+    <div class="btns"><a class="btn p" href="https://shop-nest-snowy-five.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="btn" href="https://github.com/velpurimahesh/ShopNest" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+   </article>
+   <article class="card proj">
+    <span class="date">Dec 2026</span>
+    <h3>Task Management App</h3>
+    <ul class="chips"><li>React.js</li><li>JavaScript</li><li>CSS</li></ul>
+    <ul><li>Add, edit and delete tasks.</li><li>Search, and filter by status and priority.</li><li>Tasks persist across refreshes using Local Storage.</li></ul>
+    <div class="btns"><a class="btn p" href="https://task-manager-omega-one-72.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="btn" href="https://github.com/velpurimahesh/Task-Manager" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+   </article>
+   <article class="card proj">
+    <span class="date">Sep 2026</span>
+    <h3>HealthRAG, healthcare information assistant</h3>
+    <ul class="chips"><li>Python</li><li>ChromaDB</li><li>Sentence Transformers</li><li>OpenRouter API</li></ul>
+    <ul><li>Chatbot that answers healthcare questions from trusted PDF documents.</li><li>PDF text extraction, chunking and embedding generation.</li><li>Semantic search with ChromaDB and context-aware answers.</li></ul>
+    <div class="btns"><a class="btn p" href="https://healthragbabu.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="btn" href="https://github.com/velpurimahesh/HealthRag" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+   </article>
+   <article class="card proj">
+    <span class="date">Jul 2026 – Aug 2026</span>
+    <h3>BinPulse, smart waste management</h3>
+    <ul class="chips"><li>React.js</li><li>JavaScript</li></ul>
+    <ul><li>Resident and Control Room portals for reports, pickups and complaints.</li><li>Zone-wise dispatch and analytics dashboards.</li><li>Camera and GPS features for complaint evidence and location.</li></ul>
+    <div class="btns"><a class="btn p" href="https://binpulse-smart-waste-management.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="btn" href="https://github.com/velpurimahesh/binpulse-smart-waste-management" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+   </article>
+  </div>
+ </section>
+
+ <section id="education">
+  <div class="head"><h2>Education and certifications</h2></div>
+  <ol class="tl">
+   <li><span class="when">Sep 2026</span><h3>NxtWave Intensive AI Bootcamp</h3><p>NxtWave, virtual</p></li>
+   <li><span class="when">Sep 2026</span><h3>Generative AI Literacy</h3><p>SkillQuest, virtual</p></li>
+   <li><span class="when">Mar 2025 – May 2025</span><h3>Machine Learning</h3><p>RINEX Organization, virtual</p></li>
+   <li><span class="when">Mar 2025 – Apr 2025</span><h3>Artificial Intelligence Course</h3><p>RINEX Organization, virtual</p></li>
+   <li><span class="when">2024 – 2028</span><h3>B.Tech, Computer Science and Engineering</h3><p>Annamacharya Institute of Technology and Sciences, Tirupati. CGPA 8.94/10.</p></li>
+  </ol>
+ </section>
+
+ <section id="contact">
+  <div class="contact">
+   <h2>Let’s work together</h2>
+   <p>I’m looking for a front-end or Python internship. Email is the best way to reach me.</p>
+   <div class="btns">
+    <a class="btn p" href="mailto:maheshbabu26112007@gmail.com">Email me</a>
+    <a class="btn" href="tel:+917386368363">+91 73863 68363</a>
+    <a class="btn" href="https://github.com/velpurimahesh" target="_blank" rel="noopener noreferrer">GitHub</a>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>© 2026 Mahesh Babu Velpuri</footer>
+
+<script>
+(function(){
+ var b=document.getElementById('burger'),m=document.getElementById('menu');
+ function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+ b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+ m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+})();
+</script>
+</body>
+</html>
